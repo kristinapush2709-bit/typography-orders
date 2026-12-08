@@ -1,0 +1,1 @@
+<?php require 'config.php';if($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);exit;}check_csrf();$_SESSION=[];session_regenerate_id(true);notice('Вы вышли из системы.');header('Location:login.php');exit;
