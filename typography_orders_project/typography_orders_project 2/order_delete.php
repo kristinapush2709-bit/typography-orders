@@ -1,0 +1,1 @@
+<?php require 'config.php';manager_required();if($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);exit;}check_csrf();$id=filter_input(INPUT_POST,'id',FILTER_VALIDATE_INT);if($id){$s=db()->prepare('DELETE FROM orders WHERE id=?');$s->execute([$id]);notice('Заказ удалён.');}header('Location:index.php');exit;
